@@ -5,7 +5,8 @@
 
      Bab I   (1-10)  Sarang Monster  : goblin, kelelawar, serigala, orc; bos Naga Bara.
                                        Kesulitan Easy -> Normal.
-     Bab II  (11-20) Jalur Petualang : karakter petualang (Kesatria Junior) campur monster.
+     Bab II  (11-20) Jalur Petualang : petualang kelas lama (Ksatria, Penyihir, Pemanah, Pendekar,
+                                       Paladin, Assassin, Elementalis) campur monster.
                                        Kesulitan Normal -> Hard.
      Bab III (21-30) Negeri Iblis    : iblis kentang; bos Raja Iblis.
                                        Kesulitan Hard -> Extreme.
@@ -26,14 +27,8 @@ const ADV_CHAPTERS = [
   { id: 3, name: "Negeri Iblis", from: 21, to: 30, color: "#d65a5a" }
 ];
 
-/* Lawan petualang (Kesatria Junior) untuk Bab II, tetap per stage. */
-const ADV_HEROES = [
-  "char_oleander", "char_sam", "char_eric", "char_rey", "char_angel", "char_mala", "char_jeff", "char_steven",
-  "char_quinn", "char_eugeo", "char_peter", "char_gloo", "char_leon", "char_raser", "char_shelly", "char_lucario",
-  "char_vincent", "char_alexandru", "char_vloryn", "char_nicolay"
-];
-
-/* enemies: "goblin" dkk = monster; "hero:N" = petualang ke-N dari ADV_HEROES. */
+/* enemies: kunci di MONSTER_DEFS (monsters.js): monster, iblis, atau petualang
+   (knight, mage, archer, berserker, assassin, paladin, elementalist). */
 const ADVENTURE_STAGES = [
   // ----- Bab I: Sarang Monster -----
   { name: "Pinggir Hutan", desc: "Dua goblin iseng menghadang jalan.", enemies: ["goblin", "goblin"], diff: "easy", mult: 0.55 },
@@ -47,16 +42,16 @@ const ADVENTURE_STAGES = [
   { name: "Gerbang Sarang", desc: "Pasukan terkuat sebelum sarang naga.", enemies: ["orc", "wolf", "wolf", "goblin"], diff: "normal", mult: 0.9 },
   { name: "Sarang Naga Bara", desc: "BOS: Naga Bara dan kelelawar penjaganya.", enemies: ["dragon", "bat"], diff: "normal", mult: 0.9, boss: true },
   // ----- Bab II: Jalur Petualang -----
-  { name: "Pertemuan Pertama", desc: "Seorang petualang menantang bersama goblin bayarannya.", enemies: ["hero:0", "goblin", "goblin"], diff: "normal", mult: 0.85 },
-  { name: "Kedai Persimpangan", desc: "Dua petualang dan kelelawar peliharaan.", enemies: ["hero:1", "hero:2", "bat"], diff: "normal", mult: 0.88 },
-  { name: "Pemburu Serigala", desc: "Petualang yang menjinakkan serigala.", enemies: ["hero:3", "hero:4", "wolf", "wolf"], diff: "normal", mult: 0.92 },
-  { name: "Pengawal Orc", desc: "Dua petualang menyewa orc sebagai tameng.", enemies: ["hero:5", "hero:6", "orc"], diff: "normal", mult: 0.95 },
-  { name: "Regu Pemburu", desc: "Tiga petualang dan serigala pelacak.", enemies: ["hero:7", "hero:8", "hero:9", "wolf"], diff: "hard", mult: 0.98 },
-  { name: "Jembatan Tua", desc: "Petualang menjaga jembatan bersama orc dan goblin.", enemies: ["hero:10", "hero:11", "orc", "goblin"], diff: "hard", mult: 1.02 },
-  { name: "Guild Bayangan", desc: "Tiga anggota guild dan orc pengawal.", enemies: ["hero:12", "hero:13", "hero:14", "orc"], diff: "hard", mult: 1.05 },
-  { name: "Arena Liar", desc: "Petualang mengadu dua orc.", enemies: ["hero:15", "hero:16", "orc", "orc"], diff: "hard", mult: 1.08 },
-  { name: "Pos Perbatasan", desc: "Penjaga perbatasan dan serigala patroli.", enemies: ["hero:17", "hero:18", "hero:19", "wolf"], diff: "hard", mult: 1.12 },
-  { name: "Ketua Para Petualang", desc: "Tiga petualang terkuat menguji tekadmu.", enemies: ["hero:15", "hero:13", "hero:18"], diff: "hard", mult: 1.1, boss: true },
+  { name: "Pertemuan Pertama", desc: "Seorang ksatria menantang bersama goblin bayarannya.", enemies: ["knight", "goblin", "goblin"], diff: "normal", mult: 0.85 },
+  { name: "Kedai Persimpangan", desc: "Pemanah dan penyihir dengan kelelawar peliharaan.", enemies: ["archer", "mage", "bat"], diff: "normal", mult: 0.88 },
+  { name: "Pemburu Serigala", desc: "Pemanah yang menjinakkan dua serigala.", enemies: ["archer", "wolf", "wolf"], diff: "normal", mult: 0.92 },
+  { name: "Pengawal Orc", desc: "Pendekar dan assassin menyewa orc sebagai tameng.", enemies: ["berserker", "assassin", "orc"], diff: "normal", mult: 0.95 },
+  { name: "Regu Pemburu", desc: "Ksatria, pemanah, penyihir, dan serigala pelacak.", enemies: ["knight", "archer", "mage", "wolf"], diff: "hard", mult: 0.98 },
+  { name: "Jembatan Tua", desc: "Paladin dan pendekar menjaga jembatan bersama orc dan goblin.", enemies: ["paladin", "berserker", "orc", "goblin"], diff: "hard", mult: 1.02 },
+  { name: "Guild Bayangan", desc: "Assassin, elementalis, penyihir, dan orc pengawal.", enemies: ["assassin", "elementalist", "mage", "orc"], diff: "hard", mult: 1.05 },
+  { name: "Arena Liar", desc: "Pendekar dan ksatria mengadu dua orc.", enemies: ["berserker", "knight", "orc", "orc"], diff: "hard", mult: 1.08 },
+  { name: "Pos Perbatasan", desc: "Paladin, pemanah, elementalis, dan serigala patroli.", enemies: ["paladin", "archer", "elementalist", "wolf"], diff: "hard", mult: 1.1 },
+  { name: "Ketua Para Petualang", desc: "BOS: regu petualang terkuat menguji tekadmu.", enemies: ["knight", "elementalist", "paladin", "assassin"], diff: "hard", mult: 1.1, boss: true },
   // ----- Bab III: Negeri Iblis -----
   { name: "Retakan Neraka", desc: "Iblis kentang pertama merangkak keluar.", enemies: ["imp", "imp", "imp"], diff: "hard", mult: 1.5 },
   { name: "Padang Belerang", desc: "Iblis kentang dan si penyulut api.", enemies: ["imp", "imp", "impFire"], diff: "hard", mult: 1.6 },
@@ -83,24 +78,22 @@ let advSuppressTapUntil = 0;
 /* ---------- data musuh ---------- */
 
 function advEnemyTeam(stage) {
+  const seen = {};
   return stage.enemies.map(function (e) {
-    if (e.indexOf("hero:") === 0) {
-      const id = ADV_HEROES[Number(e.slice(5)) % ADV_HEROES.length];
-      return scaledCharacter(id, stage.mult) || makeMonster("goblin", stage.mult);
-    }
-    return makeMonster(e, stage.mult);
+    const m = makeMonster(e, stage.mult);
+    if (!m) return null;
+    // Monster kembar (2 goblin dsb.) wajib punya id unit berbeda, kalau tidak
+    // battle.js menganggap keduanya satu unit (yang satu "hidup lagi").
+    seen[m.id] = (seen[m.id] || 0) + 1;
+    if (seen[m.id] > 1) m.id = m.id + "_" + seen[m.id];
+    return m;
   }).filter(Boolean);
 }
 
 function advEnemyPreview(stage) {
   return stage.enemies.map(function (e) {
-    if (e.indexOf("hero:") === 0) {
-      const id = ADV_HEROES[Number(e.slice(5)) % ADV_HEROES.length];
-      const c = CHARACTER_DATABASE.find(function (x) { return x.id === id; });
-      return { name: c ? c.name : "Petualang", icon: c ? c.icon : "🧝", hero: true };
-    }
     const d = MONSTER_DEFS[e];
-    return { name: d.name, icon: d.icon, boss: !!d.boss };
+    return { name: d.name, icon: d.icon, boss: !!d.boss, hero: !!d.hero };
   });
 }
 

@@ -6,14 +6,14 @@
              └─ Arena ──┬─ Main Mandiri ── Roulette / Roster (tampilan lama)
                         └─ Main Dadu ──── pilih 4 karakter ── arena dadu (dice.js)
 
-   Main Mandiri: pilihan kesulitan DIHAPUS. Sistem memilih sendiri Normal
-   atau Hard (diacak tiap kali masuk layar pilih tim), sisanya sama.
+   Main Mandiri: pilihan kesulitan DIHAPUS. Selalu memakai kesulitan khusus
+   "Tangguh" (difficulty.js), di tengah-tengah Normal dan Hard.
 
    File ini membungkus fungsi layar pilih tim (selection.js) supaya satu
    layar itu dipakai empat mode: roulette, roster, adventure, dice.
    ============================================ */
 
-const SOLO_DIFFICULTIES = ["normal", "hard"];
+const SOLO_DIFFICULTY = "tangguh";
 ARENA_MODE_NAME.adventure = "Berpetualang";
 ARENA_MODE_NAME.dice = "Main Dadu";
 
@@ -78,8 +78,7 @@ resetSelectionScreen = (function (orig) {
   return function () {
     orig();
     if (isSoloMode(arenaMode)) {
-      const key = SOLO_DIFFICULTIES[Math.floor(Math.random() * SOLO_DIFFICULTIES.length)];
-      chooseDifficulty(key); // langsung ke pilih tim, tanpa kartu kesulitan
+      chooseDifficulty(SOLO_DIFFICULTY); // langsung ke pilih tim, tanpa kartu kesulitan
     } else if (arenaMode === "adventure") {
       chooseDifficulty(advActiveStage ? advActiveStage.diff : "normal");
     } else if (arenaMode === "dice") {
@@ -115,7 +114,7 @@ selectionInstructionText = (function (orig) {
         return "Main Dadu: pilih TEPAT " + DICE_TEAM_SIZE + " karakter. Di arena, ketuk karakter lalu lempar dadu: angka dadu = nomor skill yang dipakai.";
       }
       if (isSoloMode(arenaMode)) {
-        return orig() + " Kesulitan kali ini: " + diff + " (dipilih sistem, Normal–Hard).";
+        return orig() + " Kesulitan: " + diff + " (di antara Normal dan Hard).";
       }
     }
     return orig();

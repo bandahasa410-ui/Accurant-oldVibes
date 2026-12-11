@@ -66,13 +66,16 @@ function diceSkillUsable(unit, skill) {
   return !unitSkillBlocked(unit, skill) && getValidTargets(unit, skill).length > 0; // mechanics.js / battle.js
 }
 
-/** Skill untuk angka n. Kalau tidak bisa dipakai, turun ke skill terdekat di bawahnya, lalu di atasnya. */
+/** Skill untuk angka n. Mana/energi skill itu kurang = giliran HANGUS (burned).
+ *  Kalau terhalang hal lain (tidak ada target, disegel, dll), turun ke skill
+ *  terdekat di bawahnya, lalu di atasnya. */
 function diceResolveSkill(unit, n) {
   const skills = unit.skills;
   if (!skills || skills.length === 0) return null;
   const start = (n - 1) % skills.length;
   const want = skills[start];
   if (diceSkillUsable(unit, want)) return { skill: want, fallback: false };
+  if (want.manaCost > unit.currentMana) return { skill: null, burned: true, wanted: want };
   for (let i = start - 1; i >= 0; i--) if (diceSkillUsable(unit, skills[i])) return { skill: skills[i], fallback: true, wanted: want };
   for (let i = start + 1; i < skills.length; i++) if (diceSkillUsable(unit, skills[i])) return { skill: skills[i], fallback: true, wanted: want };
   return { skill: null, fallback: true, wanted: want };
@@ -80,6 +83,7 @@ function diceResolveSkill(unit, n) {
 
 function diceRollLog(unit, n, res) {
   let t = "🎲 " + unit.name + " melempar dadu: " + n;
+  if (res.burned) return t + " → " + res.wanted.name + ", tapi " + unitEnergyName(unit) + " tidak cukup. Giliran hangus!";
   if (!res.skill) return t + ". Tidak ada skill yang bisa dipakai, giliran hangus.";
   if (res.fallback) t += " (" + res.wanted.name + " belum bisa) → turun ke " + res.skill.name;
   else t += " → " + res.skill.name;
@@ -97,7 +101,8 @@ function renderDicePanel(unit) {
   const rolled = !!(diceRoll && diceRoll.unitId === unit.id);
 
   title.textContent = rolled
-    ? "🎲 " + unit.name + " dapat " + diceRoll.n + " · " + diceRoll.skill.name + (pendingSkill ? " · ketuk target" : "")
+    ? "🎲 " + unit.name + " dapat " + diceRoll.n + " · " + diceRoll.skill.name +
+      (diceRoll.burned ? " · " + unitEnergyName(unit) + " kurang, HANGUS!" : pendingSkill ? " · ketuk target" : "")
     : (bonusUnitId === unit.id ? "⚡ Giliran ekstra " : "Giliran ") + unit.name + " · lempar dadu";
   list.innerHTML = "";
   list.classList.add("dice-list");
@@ -108,7 +113,7 @@ function renderDicePanel(unit) {
     const row = document.createElement("div");
     row.className = "dice-row";
     if (!diceSkillUsable(unit, skill)) row.classList.add("is-blocked");
-    if (rolled && diceRoll.skill.id === skill.id) row.classList.add("is-picked");
+    if (rolled && diceRoll.skill.id === skill.id) row.classList.add(diceRoll.burned ? "is-burned" : "is-picked");
     row.innerHTML = "<span class='dice-row-face'>" + DICE_FACES[i] + "</span>" +
       "<span class='dice-row-name'>" + skill.name + "</span>" +
       "<span class='dice-row-cost'>" + skill.manaCost + " " + unitEnergyName(unit) + "</span>";
@@ -130,10 +135,13 @@ function renderDicePanel(unit) {
     btn.disabled = diceRolling;
     btn.addEventListener("click", function () { rollDiceFor(unit); });
     side.appendChild(btn);
+    side.appendChild(Object.assign(document.createElement("p"), {
+      className: "dice-side-note", textContent: "Energi skill kurang = giliran hangus."
+    }));
   } else {
     side.appendChild(Object.assign(document.createElement("p"), {
       className: "dice-side-note",
-      textContent: pendingSkill ? "Ketuk target yang menyala." : "Skill dijalankan..."
+      textContent: diceRoll.burned ? "Giliran hangus." : pendingSkill ? "Ketuk target yang menyala." : "Skill dijalankan..."
     }));
   }
   list.appendChild(side);
@@ -174,6 +182,21 @@ function applyDiceResult(unit, n) {
   if (battleEnded || !pendingActor || pendingActor.id !== unit.id) return;
   const res = diceResolveSkill(unit, n);
   logMessage(diceRollLog(unit, n, res));
+
+  if (res.burned) {
+    // Energi skill hasil dadu kurang: giliran hangus. Tampilkan sebentar dulu.
+    diceRoll = { unitId: unit.id, n: n, skill: res.wanted, burned: true };
+    pendingSkill = null;
+    renderDicePanel(unit);
+    setTimeout(function () {
+      if (battleEnded || !pendingActor || pendingActor.id !== unit.id) return;
+      // Pengguna Artifact tidak pulih sendiri: Charge mulai diisi ulang supaya tidak buntu.
+      if (typeof canOfferRecharge === "function" && canOfferRecharge(unit)) startCharging(unit);
+      diceRoll = null;
+      finishPlayerAction(unit, true);
+    }, 1100);
+    return;
+  }
 
   if (!res.skill) {
     if (typeof canOfferRecharge === "function" && canOfferRecharge(unit)) {
@@ -270,6 +293,7 @@ decideEnemyAction = (function (orig) {
     const res = diceResolveSkill(actor, n);
     if (typeof showDiceRoll === "function") showDiceRoll(n); // mechanics.js: dadu di tengah layar
     logMessage(diceRollLog(actor, n, res));
+    if (res.burned && typeof canOfferRecharge === "function" && canOfferRecharge(actor)) startCharging(actor);
     if (!res.skill) return null;
     const valid = getValidTargets(actor, res.skill);
     const targets = skillNeedsManualTarget(res.skill) ? [valid[Math.floor(Math.random() * valid.length)]] : valid;

@@ -30,7 +30,7 @@ const PROGRESSION = {
   scale: { startMult: 0.70, perLevelEarly: 0.06, flatFromLevel: 6, perLevelLate: 0.04, cap: 2.2 },
 
   // Pengali tambahan per kesulitan.
-  diffScale: { easy: 0.9, normal: 1, hard: 1.08, extreme: 1.18 },
+  diffScale: { easy: 0.9, normal: 1, tangguh: 1.04, hard: 1.08, extreme: 1.18 },
 
   // "Musuh mengenali gaya mainmu": memakai karakter / susunan tim yang sama terus
   // menerus membuat musuh lebih kuat. Berhenti kalau kamu mengganti karakter.

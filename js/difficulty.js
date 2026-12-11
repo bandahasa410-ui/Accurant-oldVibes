@@ -60,6 +60,27 @@ const DIFFICULTY_LEVELS = {
     },
     description: "Stat musuh tidak berubah, tetapi AI lebih pintar dan nekat: pandai memakai ramuan, ragu memakai artefak. Giliranmu dibatasi 10 detik. Hadiah x1.5."
   },
+  // Khusus Main Mandiri (arenaModes.js): di tengah-tengah Normal dan Hard.
+  // Tidak masuk DIFFICULTY_ORDER, jadi tidak muncul di kartu pilihan kesulitan.
+  tangguh: {
+    key: "tangguh",
+    label: "Tangguh",
+    aiLevel: "hard",
+    statMult: 1,
+    turnSeconds: 15,
+    rewardMult: 1.25,
+    ultLimit: 1,
+    mistakeChance: 0.3,
+    costWeight: 0.75,
+    healThreshold: 0.35,
+    itemsPerTurn: 1,
+    potionChance: 0.5,
+    artifactChance: 0.15,
+    inventory: {
+      potion_heal: 2, potion_cure: 1, splash_heal: 1, spell_barrier: 1
+    },
+    description: "Di tengah Normal dan Hard: AI cukup pintar tapi masih sering salah langkah, membawa sedikit ramuan. Giliranmu dibatasi 15 detik. Hadiah x1.25."
+  },
   extreme: {
     key: "extreme",
     label: "Extreme",

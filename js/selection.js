@@ -32,6 +32,11 @@ const DIFFICULTY_STYLE = {
     roulette: "Lawan sepadan dengan karaktermu. Mereka membaca keadaan: perisai, penyembuhan, dan stun.",
     roster: "Musuh membaca keadaan: perisai, penyembuhan, dan stun. Tanpa tambahan stat."
   },
+  tangguh: {
+    name: "Tangguh",
+    roulette: "Lawan sepadan dengan karaktermu, lebih pintar dari Normal tapi masih bisa salah langkah. Membawa sedikit ramuan.",
+    roster: "Musuh lebih pintar dari Normal dan membawa sedikit ramuan. Tanpa tambahan stat."
+  },
   hard: {
     name: "Veteran",
     roulette: "Lawan sepadan dengan karaktermu, tetapi pandai memakai ramuan dan jarang berbuat salah.",

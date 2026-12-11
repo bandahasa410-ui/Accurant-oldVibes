@@ -111,6 +111,92 @@ const MONSTER_DEFS = {
       ["Santapan Jiwa", "HS", 700, "Menyerap jiwa, memulihkan HP dirinya."],
       ["Murka Raja Iblis", "AA", 950, "Skill pamungkas: neraka runtuh ke seluruh musuh."]
     ]
+  },
+
+  /* ----- Petualang biasa (Bab II): kelas-kelas lama yang lemah ----- */
+  knight: {
+    name: "Ksatria", role: "Petualang · Tank", icon: "🛡️", art: "hero_knight", hero: true,
+    stats: { hp: 960, mana: 300, atk: 135, def: 60, spd: 20 },
+    skills: [
+      ["Tebasan Pedang", "A1", 600, "Serangan dasar dengan pedang ke satu musuh."],
+      ["Tebasan Ganda", "A1", 840, "Dua kali tebasan cepat ke satu musuh."],
+      ["Hantaman Perisai", "A1", 720, "Hantaman perisai: DEF musuh turun 20% selama 2 giliran.", { deb: ["defense", 0.2, 2] }],
+      ["Benteng Baja", "SHS", 700, "Perisai baja untuk dirinya sendiri."],
+      ["Sabetan Badai", "AA", 540, "Putaran pedang ke seluruh musuh."],
+      ["Murka Ksatria", "A1", 1320, "Serangan pamungkas, damage besar ke satu musuh."]
+    ]
+  },
+  mage: {
+    name: "Penyihir", role: "Petualang · Sihir", icon: "🔮", art: "hero_mage", hero: true,
+    stats: { hp: 540, mana: 520, atk: 170, def: 22, spd: 25 },
+    skills: [
+      ["Percikan Api", "A1", 660, "Serangan sihir dasar ke satu musuh."],
+      ["Bola Es", "A1", 900, "Bola es: SPD musuh turun 20% selama 2 giliran.", { deb: ["speed", 0.2, 2] }],
+      ["Kutukan Bakar", "A1", 360, "Kutukan api yang membakar satu musuh.", { burn: [0.15, 2] }],
+      ["Ledakan Arcane", "A1", 1140, "Ledakan sihir kuat ke satu musuh."],
+      ["Hujan Meteor", "AA", 600, "Meteor sihir ke seluruh musuh."],
+      ["Malapetaka Arcane", "A1", 1560, "Skill pamungkas, damage sihir sangat besar ke satu musuh."]
+    ]
+  },
+  archer: {
+    name: "Pemanah", role: "Petualang · Jarak Jauh", icon: "🏹", art: "hero_archer", hero: true,
+    stats: { hp: 600, mana: 400, atk: 155, def: 30, spd: 35 },
+    skills: [
+      ["Panah Cepat", "A1", 660, "Tembakan panah dasar ke satu musuh."],
+      ["Panah Berbisa", "A1", 720, "Panah beracun ke satu musuh.", { poison: [0.15, 2] }],
+      ["Bidikan Lemah", "D1", 0, "DEF satu musuh turun 30% selama 3 giliran.", { deb: ["defense", 0.3, 3] }],
+      ["Tembakan Presisi", "A1", 1020, "Tembakan akurat dengan damage tinggi."],
+      ["Hujan Panah", "AA", 480, "Hujan panah ke seluruh musuh."],
+      ["Panah Penghabisan", "A1", 1380, "Skill pamungkas, satu panah mematikan."]
+    ]
+  },
+  berserker: {
+    name: "Pendekar", role: "Petualang · Petarung", icon: "⚔️", art: "hero_berserker", hero: true,
+    stats: { hp: 780, mana: 330, atk: 180, def: 33, spd: 30 },
+    skills: [
+      ["Tebasan Liar", "A1", 660, "Serangan dasar yang kuat."],
+      ["Amukan Ganda", "A1", 900, "Dua serangan beruntun ke satu musuh."],
+      ["Darah Mendidih", "BS", 0, "ATK dirinya naik 30% selama 3 giliran.", { buf: ["attack", 0.3, 3] }],
+      ["Hantaman Bumi", "AA", 510, "Menghantam tanah, kena seluruh musuh."],
+      ["Cengkeraman Maut", "A1", 1080, "Cengkeraman kuat ke satu musuh."],
+      ["Murka Tanpa Batas", "A1", 1440, "Skill pamungkas, damage sangat besar ke satu musuh."]
+    ]
+  },
+  assassin: {
+    name: "Assassin", role: "Petualang · Pembunuh Bayangan", icon: "🗡️", art: "hero_assassin", hero: true,
+    stats: { hp: 510, mana: 350, atk: 165, def: 21, spd: 45 },
+    skills: [
+      ["Tikaman Bayangan", "A1", 720, "Serangan cepat dari bayangan."],
+      ["Sayatan Beracun", "A1", 660, "Sayatan beracun ke satu musuh.", { poison: [0.15, 2] }],
+      ["Langkah Senyap", "BS", 0, "SPD dirinya naik 40% selama 3 giliran.", { buf: ["speed", 0.4, 3] }],
+      ["Tebasan Beruntun", "A1", 1020, "Tiga tebasan cepat ke satu musuh."],
+      ["Kabut Pembunuh", "AA", 450, "Menyerang seluruh musuh dari dalam kabut."],
+      ["Eksekusi Senyap", "A1", 1500, "Skill pamungkas, damage mematikan ke satu musuh."]
+    ]
+  },
+  paladin: {
+    name: "Paladin", role: "Petualang · Tank Suci", icon: "✨", art: "hero_paladin", hero: true,
+    stats: { hp: 900, mana: 420, atk: 110, def: 52, spd: 18 },
+    skills: [
+      ["Pukulan Suci", "A1", 600, "Serangan dasar dengan cahaya suci."],
+      ["Cahaya Pemulih", "H1", 540, "Memulihkan HP satu sekutu."],
+      ["Tameng Cahaya", "SH1", 600, "Perisai cahaya untuk satu sekutu."],
+      ["Hukuman Suci", "A1", 900, "Serangan suci ke satu musuh."],
+      ["Gelombang Suci", "AA", 420, "Cahaya suci ke seluruh musuh."],
+      ["Berkat Terakhir", "HA", 720, "Skill pamungkas, memulihkan HP seluruh sekutu."]
+    ]
+  },
+  elementalist: {
+    name: "Elementalis", role: "Petualang · Sihir Elemen", icon: "🌪️", art: "hero_elementalist", hero: true,
+    stats: { hp: 525, mana: 500, atk: 160, def: 24, spd: 27 },
+    skills: [
+      ["Pukulan Angin", "A1", 600, "Serangan sihir angin dasar."],
+      ["Petir Menyambar", "A1", 840, "Petir ke satu musuh."],
+      ["Badai Pasir", "DA", 0, "SPD seluruh musuh turun 30% selama 3 giliran.", { deb: ["speed", 0.3, 3] }],
+      ["Gelombang Kejut", "AA", 480, "Kejutan listrik ke seluruh musuh."],
+      ["Tornado Elemen", "AA", 600, "Tornado ke seluruh musuh."],
+      ["Murka Alam", "AA", 960, "Skill pamungkas, damage besar ke seluruh musuh."]
+    ]
   }
 };
 
@@ -128,7 +214,7 @@ function makeMonster(key, mult) {
   const ch = {
     id: cid, name: def.name, role: def.role, icon: def.icon,
     elite: false, monster: true, boss: !!def.boss, monsterArt: def.art,
-    powerSystem: "Monster", energy: "mana",
+    powerSystem: def.hero ? "Petualang" : "Monster", energy: "mana",
     maxHP: Math.round(st.hp * m), maxMana: Math.round(st.mana * m),
     attack: Math.round(st.atk * m), defense: Math.round(st.def * m), speed: st.spd,
     skills: def.skills.map(function (d, i) { return buildSkill(cid, i + 1, d, m); }) // charactersExtra.js
@@ -148,19 +234,6 @@ function makeMonster(key, mult) {
     ult.manaCost = Math.max(ult.manaCost, Math.round(ch.maxMana * frac / 5) * 5);
   }
   return ch;
-}
-
-/** Salinan karakter biasa dengan stat dikali `mult` (petualang lawan di stage 11-20). */
-function scaledCharacter(id, mult) {
-  const base = CHARACTER_DATABASE.find(function (c) { return c.id === id; });
-  if (!base) return null;
-  const c = Object.assign({}, base);
-  c.maxHP = Math.round(base.maxHP * mult);
-  c.attack = Math.round(base.attack * mult);
-  c.defense = Math.round(base.defense * mult);
-  if (base.maxEssence) c.maxEssence = Math.round(base.maxEssence * mult);
-  if (base.maxResonance) c.maxResonance = Math.round(base.maxResonance * mult);
-  return c;
 }
 
 /* Unit di arena ikut membawa jenis gambar monster. */
@@ -238,6 +311,23 @@ createRuntimeUnit = (function (orig) {
         (dead ? deadFace(31, 38) : eyes(26, 36, 37) + '<path d="M25 46q6 4 12 0M28 46l1 3 1-3M33 46l1 3 1-3" class="f-mon-mouth"/>') +
         extra;
     },
+    // Petualang: orang lidi biasa + perlengkapan kelasnya.
+    hero: function (dead, cls) {
+      const gear = {
+        knight: '<path d="M47 43 60 17M44 36l8 4" class="f-weapon"/><path d="M10 37h12v9c0 5-6 9-6 9s-6-4-6-9Z" class="f-hero-shield"/>',
+        mage: '<path d="M47 45 55 14" class="f-weapon"/><circle cx="55.5" cy="11.5" r="4.2" class="f-orb"/><path d="M20 8 31 -6 42 8Z" class="f-hero-hat"/>',
+        archer: '<path d="M50 22c10 8 10 28 0 36" class="f-weapon"/><path d="M50 22v36M47 40h14" class="f-hero-string"/>',
+        berserker: '<path d="M47 43 58 15" class="f-weapon"/><path d="M53 15c5-4 11-2 12 3-4 0-7 2-8 6-2-4-3-7-4-9Z" class="f-hero-axe"/><path d="M22 9h18" class="f-hero-band"/>',
+        assassin: '<path d="M20 16c0-12 22-12 22 0l-2-9c-4-4-14-4-18 0Z" class="f-hero-hood"/><path d="M47 43 54 34M15 45l-5-7" class="f-weapon"/>',
+        paladin: '<path d="M47 43 57 22" class="f-weapon"/><rect x="51" y="14" width="12" height="8" rx="1.5" class="f-hero-hammer"/><ellipse cx="31" cy="2" rx="9" ry="2.4" class="f-hero-halo"/>',
+        elementalist: '<path d="M47 45 55 14" class="f-weapon"/><path d="M56 6c5 2 5 7 0 8-4 1-6-3-3-5" class="f-hero-swirl"/><path d="M12 40c-4-3-2-8 2-7" class="f-hero-swirl"/>'
+      }[cls] || "";
+      const face = dead
+        ? '<path d="M25.5 11.5l4 4M29.5 11.5l-4 4M33.5 11.5l4 4M37.5 11.5l-4 4" class="f-x"/>'
+        : '<circle cx="27.5" cy="13.5" r="1.3" class="f-eye"/><circle cx="34.5" cy="13.5" r="1.3" class="f-eye"/>';
+      return '<path d="M31 24v32M31 31 17 45M31 31l16 12M31 56 20 84M31 56l11 28" class="f-line"/>' +
+        '<circle cx="31" cy="14" r="9.2" class="f-head"/>' + face + gear;
+    },
     demonKing: function (dead) {
       return '<path d="M31 26c-12 8-16 30-22 56h44c-6-26-10-48-22-56Z" class="f-mon-cape"/>' +
         '<path d="M31 24v32M31 32 15 46M31 32l17 12M31 56 20 84M31 56l11 28" class="f-line f-mon-thick"/>' +
@@ -255,9 +345,11 @@ createRuntimeUnit = (function (orig) {
     let body;
     if (art === "impFire") body = ART.imp(dead, "fire");
     else if (art === "impShaman") body = ART.imp(dead, "shaman");
+    else if (art && art.indexOf("hero_") === 0) body = ART.hero(dead, art.slice(5));
     else body = (ART[art] || ART.goblin)(dead);
     const big = art === "dragon" || art === "demonKing";
-    return '<svg viewBox="' + (big ? "-8 -6 84 100" : "0 0 64 92") + '" class="fh-svg fh-monster fh-mon-' + art + '" aria-hidden="true">' +
+    const hero = art && art.indexOf("hero_") === 0;
+    return '<svg viewBox="' + (big ? "-8 -6 84 100" : hero ? "-2 -8 68 100" : "0 0 64 92") + '" class="fh-svg fh-monster fh-mon-' + art + '" aria-hidden="true">' +
       '<ellipse cx="31" cy="87" rx="' + (big ? 26 : 17) + '" ry="3.6" class="f-shadow"/>' +
       '<g class="f-body">' + body + '</g></svg>';
   };

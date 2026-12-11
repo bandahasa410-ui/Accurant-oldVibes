@@ -14,8 +14,8 @@
 /* ---------- PENGATURAN ---------- */
 
 // Pengali hadiah per kesulitan. Roulette sengaja lebih besar dari Roster.
-const ROSTER_REWARD = { easy: 0.5, normal: 1, hard: 1.5, extreme: 2.5 };
-const ROULETTE_REWARD = { easy: 0.75, normal: 1.25, hard: 2, extreme: 3.5 };
+const ROSTER_REWARD = { easy: 0.5, normal: 1, tangguh: 1.25, hard: 1.5, extreme: 2.5 };
+const ROULETTE_REWARD = { easy: 0.75, normal: 1.25, tangguh: 1.6, hard: 2, extreme: 3.5 };
 
 // Roster: batas pengali keseimbangan hadiah (musuh lemah -> kecil, musuh kuat -> besar).
 const ROSTER_BALANCE_MIN = 0.2;
@@ -188,6 +188,9 @@ function buildRouletteEnemies(team) {
   } else if (key === "normal") {
     enemies = rouletteTake([sh(0), sh(1)], 4, used, teamIds);
     desc = "4 lawan " + rankNames([sh(0), sh(1)]);
+  } else if (key === "tangguh") { // Main Mandiri: di antara Normal dan Hard
+    enemies = rouletteTake([sh(0), sh(1), sh(2)], 4, used, teamIds);
+    desc = "4 lawan setara (" + rankNames([sh(0), sh(1), sh(2)]) + ")";
   } else if (key === "hard") {
     const roll = Math.floor(Math.random() * 3);
     if (roll === 0) {
@@ -234,6 +237,7 @@ function describeRouletteRule(team) {
   const base = {
     easy: "4 lawan Junior",
     normal: "4 lawan Junior-Senior",
+    tangguh: "4 lawan setara, sedikit lebih kuat dari Normal",
     hard: "acak: 4 setara / 3 satu kedudukan di atasmu / 2 lawan berkedudukan tinggi",
     extreme: "acak: 3-4 lawan berkedudukan sangat tinggi"
   }[key];
