@@ -174,7 +174,7 @@ function updateAccountBar() {
   }
 
 
-  ["home-coin-display", "shop-coin-display", "arena-coin-display"].forEach(function (id) {
+  ["home-coin-display", "shop-coin-display", "arena-coin-display", "arena-hub-coin-display", "adventure-coin-display"].forEach(function (id) {
     const box = document.getElementById(id);
     if (!box) return;
     box.innerHTML = "";

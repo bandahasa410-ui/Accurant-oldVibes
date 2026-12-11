@@ -8,6 +8,8 @@
 function hideAllScreens() {
   document.getElementById("home-screen").classList.add("hidden");
   document.getElementById("arena-menu-screen").classList.add("hidden");
+  document.getElementById("arena-hub-screen").classList.add("hidden");
+  document.getElementById("adventure-screen").classList.add("hidden");
   document.getElementById("shop-screen").classList.add("hidden");
   document.getElementById("collection-screen").classList.add("hidden");
   document.getElementById("museum-screen").classList.add("hidden");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Accurant Arena</title>
+  <title>Accurant</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/arena-polish.css">
   <link rel="stylesheet" href="css/fighters.css">
   <link rel="stylesheet" href="css/shop-hub.css">
+  <link rel="stylesheet" href="css/merge.css">
 </head>
 <body>
 
@@ -47,6 +48,8 @@
       <symbol id="ic-exit" viewBox="0 0 24 24"><path d="M10 4H5.5v16H10M14 8l4 4-4 4M18 12H9"/></symbol>
       <symbol id="ic-swords" viewBox="0 0 24 24"><path d="M4.5 4.5 15 15M19.5 4.5 9 15M13 17l4 4M11 17l-4 4M15.5 13.5l2.5 2.5M8.5 13.5 6 16"/></symbol>
       <symbol id="ic-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.6" cy="8.6" r=".9"/><circle cx="15.4" cy="8.6" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="8.6" cy="15.4" r=".9"/><circle cx="15.4" cy="15.4" r=".9"/></symbol>
+      <symbol id="ic-map" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5V6.5ZM9 4v13.5M15 6.5V20"/></symbol>
+      <symbol id="ic-solo" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4.2 3.6-6.5 7-6.5s6.2 2.3 7 6.5"/></symbol>
       <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4ZM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
       <symbol id="ic-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4ZM16 9.5l5 5M21 9.5l-5 5"/></symbol>
     </defs>
@@ -85,8 +88,15 @@
     <p class="home-note hidden" id="home-note"></p>
 
     <!-- Kartu mode permainan (kanan) -->
-    <div class="lobby-play">
-      <button class="home-menu-btn home-menu-btn-primary lobby-play-main" id="home-arena-btn"><svg class="ic ic-lg"><use href="#ic-swords"/></svg><span>Masuk Arena</span></button>
+    <div class="lobby-center">
+      <button class="mode-btn mode-btn-adventure" id="home-adventure-btn">
+        <svg class="ic mode-ic"><use href="#ic-map"/></svg>
+        <span class="mode-text"><span class="mode-name">Berpetualang</span><span class="mode-sub">30 stage: monster, petualang, iblis</span></span>
+      </button>
+      <button class="mode-btn mode-btn-arena" id="home-arena-btn">
+        <svg class="ic mode-ic"><use href="#ic-swords"/></svg>
+        <span class="mode-text"><span class="mode-name">Arena</span><span class="mode-sub">Main Mandiri atau Main Dadu</span></span>
+      </button>
     </div>
 
     <!-- Bar menu bawah -->
@@ -161,13 +171,45 @@
     </div>
   </main>
 
+  <!-- ===== ARENA (pilih cara main) ===== -->
+  <main class="arena-hub-screen hidden" id="arena-hub-screen">
+    <div class="arena-menu-top">
+      <button class="back-btn" id="arena-hub-back-btn">← Beranda</button>
+      <h2 class="arena-menu-title">Arena</h2>
+      <div class="coin-display" id="arena-hub-coin-display"></div>
+    </div>
+    <div class="lobby-center hub-center">
+      <button class="mode-btn mode-btn-solo" id="arena-solo-btn">
+        <svg class="ic mode-ic"><use href="#ic-solo"/></svg>
+        <span class="mode-text"><span class="mode-name">Main Mandiri</span><span class="mode-sub">Roulette atau Roster · Normal–Hard</span></span>
+      </button>
+      <button class="mode-btn mode-btn-dice" id="arena-dice-btn">
+        <svg class="ic mode-ic"><use href="#ic-dice"/></svg>
+        <span class="mode-text"><span class="mode-name">Main Dadu</span><span class="mode-sub">Pilih 4 karakter, dadu yang menentukan skill</span></span>
+      </button>
+    </div>
+    <p class="hub-note hidden" id="arena-hub-note"></p>
+  </main>
+
+  <!-- ===== BERPETUALANG (roda stage mendatar) ===== -->
+  <main class="adventure-screen hidden" id="adventure-screen">
+    <div class="arena-menu-top">
+      <button class="back-btn" id="adventure-back-btn">← Beranda</button>
+      <h2 class="arena-menu-title">Berpetualang</h2>
+      <div class="coin-display" id="adventure-coin-display"></div>
+    </div>
+    <div class="adv-chapters" id="adv-chapters"></div>
+    <div class="adv-wheel" id="adv-wheel"></div>
+    <p class="adv-counter" id="adv-counter"></p>
+  </main>
+
   <!-- ===== MENU ARENA ===== -->
   <!-- Dua kartu: Roulette (lawan dipilih sistem) di atas, Roster (kamu yang memilih) di bawah.
        Gambar arena: taruh file assets/arena-roulette.jpg dan assets/arena-roster.jpg -->
   <main class="arena-menu-screen hidden" id="arena-menu-screen">
     <div class="arena-menu-top">
-      <button class="back-btn" id="arena-menu-back-btn">← Beranda</button>
-      <h2 class="arena-menu-title">Pilih Arena</h2>
+      <button class="back-btn" id="arena-menu-back-btn">← Arena</button>
+      <h2 class="arena-menu-title">Main Mandiri</h2>
       <div class="coin-display" id="arena-coin-display"></div>
     </div>
     <div class="arena-menu-note hidden" id="arena-menu-note">
@@ -186,7 +228,7 @@
         <span class="arena-card-body">
           <span class="arena-card-name">Roulette</span>
           <span class="arena-card-sub">Arena dipilih sistem</span>
-          <span class="arena-card-desc">Pilih kesulitan dan timmu. Sistem menurunkan 4 lawan yang kekuatannya setara denganmu. Hadiah lebih besar.</span>
+          <span class="arena-card-desc">Pilih timmu. Sistem menurunkan lawan yang kekuatannya setara denganmu, di tingkat Normal atau Hard. Hadiah lebih besar.</span>
         </span>
       </button>
       <button class="arena-card arena-card-roster" id="arena-roster-btn">
@@ -348,6 +390,12 @@
   <script src="js/fighters.js"></script>
   <script src="js/arenaFx.js"></script>
   <script src="js/shopHub.js"></script>
+  <script src="js/monsters.js"></script>
+  <script src="js/adventure.js"></script>
+  <script src="js/arenaModes.js"></script>
+  <script src="js/dice.js"></script>
+  <script src="js/shopPotions.js"></script>
+  <script src="js/museum2.js"></script>
   <script>
     // Daftarkan service worker (hanya jalan di http/https, bukan file://)
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {

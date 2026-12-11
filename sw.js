@@ -5,7 +5,7 @@
    - Strategi: ambil dari internet dulu (update langsung terlihat), kalau gagal
      pakai salinan di cache.
    - NAIKKAN CACHE_VERSION setiap rilis supaya cache lama dibersihkan. */
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const CACHE_NAME = "accurant-arena-" + CACHE_VERSION;
 
 const CORE_FILES = [
@@ -59,6 +59,21 @@ const CORE_FILES = [
   "js/storage.js",
   "js/systemEmblems.js",
   "js/uiPatches.js",
+  "css/merge.css",
+  "js/monsters.js",
+  "js/adventure.js",
+  "js/arenaModes.js",
+  "js/dice.js",
+  "js/shopPotions.js",
+  "js/museum2.js",
+  "assets/stickmen/stick-1.png",
+  "assets/stickmen/stick-2.png",
+  "assets/stickmen/stick-3.png",
+  "assets/stickmen/stick-4.png",
+  "assets/stickmen/stick-5.png",
+  "assets/stickmen/stick-6.png",
+  "assets/stickmen/stick-7.png",
+  "assets/stickmen/stick-8.png",
 ];
 
 self.addEventListener("install", function (event) {

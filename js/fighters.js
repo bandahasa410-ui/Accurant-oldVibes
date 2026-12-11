@@ -37,6 +37,9 @@
      viewBox 64 x 92. Aksesori berbeda per sistem kekuatan supaya mudah dibedakan.
      Ganti isi fungsi ini kalau nanti mau memakai gambar karakter asli. */
   function figureSvg(unit) {
+    // Main Dadu: gambar stikman dari koleksi (dice.js). Monster: gambar khusus (monsters.js).
+    if (unit.diceArt && typeof window.diceFigureSvg === "function") return window.diceFigureSvg(unit);
+    if (unit.monsterArt && typeof window.monsterFigureSvg === "function") return window.monsterFigureSvg(unit);
     var id = String(unit.id).replace(/[^a-zA-Z0-9_-]/g, "");
     var dead = !unit.alive;
     var sys = unit.powerSystem || "";

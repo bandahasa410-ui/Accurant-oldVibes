@@ -23,7 +23,7 @@
   const STORE_KEY = "accurant_arena_audio";
 
   const SCREEN_IDS = [
-    "home-screen", "arena-menu-screen", "shop-screen", "collection-screen", "museum-screen",
+    "home-screen", "arena-hub-screen", "adventure-screen", "arena-menu-screen", "shop-screen", "collection-screen", "museum-screen",
     "data-screen", "settings-screen", "selection-screen", "battle-screen", "result-screen"
   ];
 
