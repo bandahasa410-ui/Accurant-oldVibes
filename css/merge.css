@@ -308,3 +308,33 @@
 .f-hero-halo { fill: none; stroke: #ffe28a; stroke-width: 1.4; }
 .f-hero-swirl { fill: none; stroke: #8fe3c2; stroke-width: 1.8; stroke-linecap: round; }
 .dice-row.is-burned { border-color: #d65a5a; background: rgba(214, 90, 90, 0.22); text-decoration: line-through; }
+
+/* ---------- Tiket melihat daftar kedudukan (rankTickets.js) ---------- */
+.rt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 8px; }
+.rt-card {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid rgba(232, 200, 116, 0.45); border-radius: 10px;
+  background: linear-gradient(135deg, rgba(232, 200, 116, 0.12), rgba(8, 12, 22, 0.85));
+}
+.rt-card.is-open { opacity: 0.55; }
+.rt-card.is-void { border-color: rgba(195, 203, 224, 0.7); background: linear-gradient(135deg, rgba(195, 203, 224, 0.16), rgba(4, 6, 12, 0.92)); }
+.rt-card-ico { font-size: 1.3rem; }
+.rt-card-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.rt-card-sub { font-size: 0.58rem; color: #aab4c8; letter-spacing: 0.5px; }
+.rt-card-name { font-size: 0.86rem; font-weight: bold; color: var(--color-gold-bright, #f3d27a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-card-own { position: absolute; top: 3px; right: 6px; font-size: 0.62rem; color: #7ee0b0; font-weight: bold; }
+.rt-buy { flex: none; min-width: 74px; padding: 5px 8px; font-size: 0.72rem; }
+
+.rg-ticket-btn {
+  margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px;
+  border: 1px solid var(--rc); border-radius: 8px; color: #fff; font-size: 0.78rem; font-weight: bold; cursor: pointer;
+  background: rgba(var(--rc-rgb), 0.22); box-shadow: 0 0 10px rgba(var(--rc-rgb), 0.45);
+}
+.rg-ticket-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rg-skill-hidden {
+  margin: 4px 0; padding: 10px; text-align: center; font-size: 0.74rem; color: #aab4c8;
+  border: 1px dashed rgba(var(--rc-rgb), 0.45); border-radius: 8px; background: rgba(0, 0, 0, 0.25);
+}
+.rg-badge-soon { background: #6b4bd6; color: #fff; }
+.rg-badge-peek { background: rgba(232, 200, 116, 0.9); color: #241a05; }
+.rg-card-preview .rg-portrait { filter: grayscale(0.4) brightness(0.85); }

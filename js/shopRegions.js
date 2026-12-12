@@ -54,17 +54,30 @@ function rgRegion(id) {
   return SHOP_REGIONS.find(function (r) { return r.id === id; }) || SHOP_REGIONS[0];
 }
 
-function rgCharsIn(regionId, rank) {
-  return CHARACTER_DATABASE.filter(function (c) {
+/** Semua karakter di wilayah/kedudukan ini, termasuk yang terkunci dan kartu
+ *  yang belum dirilis (PREVIEW_CHARACTERS, rankTickets.js). */
+function rgRawCharsIn(regionId, rank) {
+  const extra = typeof PREVIEW_CHARACTERS !== "undefined" ? PREVIEW_CHARACTERS : [];
+  return CHARACTER_DATABASE.concat(extra).filter(function (c) {
     if (!c.elite) return false;
     const p = rgPlacement(c);
     return p.region === regionId && (rank === undefined || p.rank === rank);
   });
 }
 
+// progression.js membungkus fungsi ini: hanya karakter yang kedudukannya sudah terbuka.
+function rgCharsIn(regionId, rank) {
+  return rgRawCharsIn(regionId, rank);
+}
+
+/** Nama kedudukan yang mengunci tab ini (Empty Void: wilayahnya sendiri). */
+function rgLockName(region, n) {
+  return region.ranks.length > 0 ? region.ranks[n - 1] : (region.lockRank || null);
+}
+
 /** Level akun yang dibutuhkan agar kedudukan ke-n di wilayah ini terbuka (0 = tidak terkunci level). */
 function rgLockLevel(region, n) {
-  const name = region.ranks[n - 1];
+  const name = rgLockName(region, n);
   if (!name || typeof rankUnlockLevel !== "function") return 0; // progression.js
   const need = rankUnlockLevel(name);
   return need > playerAccount.level ? need : 0;
@@ -105,6 +118,13 @@ function rgEmblemSvg(id) {
       '<path d="M24 34l6 3-6 3ZM40 34l-6 3 6 3Z"/>' +
       '<path d="M28 50h8M30 46v6M34 46v6"/>' + close;
   }
+  if (id === "emptyvoid") { // lingkaran kosong putus-putus + titik di tengah
+    return open +
+      '<circle cx="32" cy="32" r="24" stroke-dasharray="5 6"/>' +
+      '<circle cx="32" cy="32" r="13"/>' +
+      '<circle cx="32" cy="32" r="2"/>' +
+      '<path d="M32 2v6M32 56v6M2 32h6M56 32h6"/>' + close;
+  }
   // pluto: planet bercincin + bulan
   return open +
     '<circle cx="32" cy="32" r="13"/>' +
@@ -120,8 +140,15 @@ function renderEliteCharacterShop(list) {
   if (hasRanks && rgState.rank > region.ranks.length) rgState.rank = 1;
   const rankName = hasRanks ? region.ranks[rgState.rank - 1] : null;
 
+  // Kedudukan terkunci level akun: isinya hanya tampil kalau sedang dilihat dengan tiket.
+  const lockName = rgLockName(region, rgState.rank);
+  const locked = typeof rtIsLocked === "function" && rtIsLocked(lockName);
+  const peeking = locked && typeof rtPeek !== "undefined" && rtPeek === lockName;
+
   // Wilayah tanpa kedudukan (Pluto): tampilkan SEMUA karakter di wilayah itu.
-  const inRank = hasRanks ? rgCharsIn(region.id, rgState.rank) : rgCharsIn(region.id);
+  const inRank = locked
+    ? (peeking ? rgRawCharsIn(region.id, hasRanks ? rgState.rank : undefined) : [])
+    : (hasRanks ? rgCharsIn(region.id, rgState.rank) : rgCharsIn(region.id));
   let selected = inRank.find(function (c) { return c.id === rgState.selected; }) || inRank[0] || null;
   rgState.selected = selected ? selected.id : null;
 
@@ -147,6 +174,7 @@ function renderEliteCharacterShop(list) {
     b.addEventListener("click", function () {
       if (rgState.region === r.id) return;
       rgState.region = r.id;
+      if (typeof rtPeek !== "undefined") rtPeek = null; // tiket hanya untuk sekali lihat
       // langsung ke kedudukan pertama yang sudah berisi karakter
       let first = 1;
       for (let i = 1; i <= r.ranks.length; i++) {
@@ -174,7 +202,7 @@ function renderEliteCharacterShop(list) {
   top.appendChild(scEl("div", "rg-region-title", region.name));
   panel.appendChild(top);
 
-  panel.appendChild(scEl("div", "rg-rankbar", rankName ? rankName.toUpperCase() : (inRank.length > 0 ? "TANPA KEDUDUKAN" : "BELUM TERSEDIA")));
+  panel.appendChild(scEl("div", "rg-rankbar", rankName ? rankName.toUpperCase() : (region.lockRank ? region.lockRank.toUpperCase() : (inRank.length > 0 ? "TANPA KEDUDUKAN" : "BELUM TERSEDIA"))));
 
   // Nama + peran tetap di atas (tidak ikut tergulir)
   if (selected) {
@@ -200,7 +228,10 @@ function renderEliteCharacterShop(list) {
     });
 
     body.appendChild(scEl("div", "rg-sub", "Skill"));
-    selected.skills.forEach(function (skill) {
+    if (selected.preview || locked) {
+      // Kartu belum dirilis / kedudukan terkunci: daftar skill tidak ditampilkan.
+      body.appendChild(scEl("div", "rg-skill-hidden", selected.preview ? "❔ Skill belum diungkap" : "🔒 Daftar skill disembunyikan"));
+    } else selected.skills.forEach(function (skill) {
       const line = scEl("button", "rg-skill");
       const head = scEl("span", "rg-skill-head");
       head.appendChild(scEl("span", "rg-skill-name", skill.name));
@@ -211,13 +242,19 @@ function renderEliteCharacterShop(list) {
       body.appendChild(line);
     });
   } else {
-    body.appendChild(scEl("div", "rg-na", "Belum tersedia"));
+    body.appendChild(scEl("div", "rg-na", locked && !peeking ? "Terkunci · pakai tiket untuk melihat" : peeking ? "Kosong" : "Belum tersedia"));
   }
   panel.appendChild(body);
 
   const buy = scEl("button", "rg-buy");
   if (!selected) {
-    buy.textContent = "Belum tersedia";
+    buy.textContent = locked ? "🔒 Terbuka di Lv " + rankUnlockLevel(lockName) : "Belum tersedia";
+    buy.disabled = true;
+  } else if (selected.preview) {
+    buy.textContent = "Segera hadir";
+    buy.disabled = true;
+  } else if (locked) {
+    buy.textContent = "🔒 Terbuka di Lv " + rankUnlockLevel(lockName); // progression.js
     buy.disabled = true;
   } else if (ownedCharacterIds.indexOf(selected.id) !== -1) { // account.js
     buy.textContent = "✅ Dimiliki";
@@ -245,6 +282,7 @@ function renderEliteCharacterShop(list) {
       const lockLv = count === 0 ? rgLockLevel(region, n) : 0;
       b.appendChild(scEl("span", "rg-rank-count", count > 0 ? String(count) : (lockLv ? "🔒 Lv " + lockLv : "🔒")));
       b.addEventListener("click", function () {
+        if (typeof rtPeek !== "undefined" && rgState.rank !== n) rtPeek = null; // tiket hanya untuk sekali lihat
         rgState.rank = n;
         rgState.selected = null;
         rgState.enter = true;
@@ -256,8 +294,8 @@ function renderEliteCharacterShop(list) {
     const noRankCount = rgCharsIn(region.id).length;
     const b = scEl("button", "rg-rank active" + (noRankCount === 0 ? " locked" : ""));
     b.disabled = true;
-    b.appendChild(scEl("span", "rg-rank-name", noRankCount > 0 ? "Tanpa kedudukan" : "Belum tersedia"));
-    b.appendChild(scEl("span", "rg-rank-count", noRankCount > 0 ? String(noRankCount) : "🔒"));
+    b.appendChild(scEl("span", "rg-rank-name", region.lockRank ? region.lockRank : (noRankCount > 0 ? "Tanpa kedudukan" : "Belum tersedia")));
+    b.appendChild(scEl("span", "rg-rank-count", locked ? (peeking ? "🎫" : "🔒") : (noRankCount > 0 ? String(noRankCount) : "🔒")));
     rankBar.appendChild(b);
   }
   root.appendChild(rankBar);
@@ -265,11 +303,35 @@ function renderEliteCharacterShop(list) {
   /* ===== TEMPAT (kartu karakter) ===== */
   if (inRank.length === 0) {
     const empty = scEl("div", "rg-empty");
-    empty.appendChild(scEl("div", "rg-empty-lock", "🔒"));
-    empty.appendChild(scEl("div", "rg-empty-title", "Belum tersedia"));
-    empty.appendChild(scEl("div", "rg-empty-sub", rankName ? region.name + " · " + rankName : region.name));
-    const needLv = hasRanks ? rgLockLevel(region, rgState.rank) : 0;
-    if (needLv) empty.appendChild(scEl("div", "rg-empty-sub", "Terbuka di Level akun " + needLv));
+    const where = rankName ? region.name + " · " + rankName : region.name;
+    if (locked && !peeking) {
+      // Terkunci: tawarkan tiket untuk melihat daftarnya sekali.
+      empty.appendChild(scEl("div", "rg-empty-lock", "🔒"));
+      empty.appendChild(scEl("div", "rg-empty-title", "Daftar " + lockName + " terkunci"));
+      empty.appendChild(scEl("div", "rg-empty-sub", where + " · terbuka di Level akun " + rankUnlockLevel(lockName)));
+      const price = RANK_TICKET_PRICE[lockName];
+      if (price) {
+        const own = rtCount(lockName);
+        const t = scEl("button", "rg-ticket-btn");
+        if (own > 0) {
+          t.textContent = "🎫 Pakai tiket melihat daftar " + lockName + " (punya " + own + ")";
+        } else {
+          t.appendChild(scEl("span", null, "🎫 Beli tiket melihat daftar " + lockName + " · "));
+          t.appendChild(createCoinLabel(price)); // emblems.js
+          t.disabled = playerAccount.coins < price;
+          if (t.disabled) t.title = "Koin belum cukup";
+        }
+        t.addEventListener("click", function () { useRankTicket(lockName); }); // rankTickets.js
+        empty.appendChild(t);
+        empty.appendChild(scEl("div", "rg-empty-sub", "Satu tiket = sekali lihat. Daftar skill tetap disembunyikan."));
+      }
+    } else {
+      empty.appendChild(scEl("div", "rg-empty-lock", peeking ? "🕳️" : "🔒"));
+      empty.appendChild(scEl("div", "rg-empty-title", peeking ? "Kosong" : "Belum tersedia"));
+      empty.appendChild(scEl("div", "rg-empty-sub", peeking ? where + " belum punya penghuni." : where));
+      const needLv = hasRanks ? rgLockLevel(region, rgState.rank) : 0;
+      if (needLv && !peeking) empty.appendChild(scEl("div", "rg-empty-sub", "Terbuka di Level akun " + needLv));
+    }
     root.appendChild(empty);
   } else {
     const grid = scEl("div", "rg-grid");
@@ -278,7 +340,11 @@ function renderEliteCharacterShop(list) {
       const card = scEl("button", "rg-card" + (selected && c.id === selected.id ? " selected" : ""));
       card.style.setProperty("--i", String(i));
       if (c.cardBg) card.style.setProperty("--card-art", 'url("' + c.cardBg + '")'); // gambar latar kartu (opsional, characters.js)
-      card.appendChild(owned ? scEl("span", "rg-badge rg-badge-own", "✓") : scEl("span", "rg-badge rg-badge-new", "BARU"));
+      card.appendChild(owned ? scEl("span", "rg-badge rg-badge-own", "✓")
+        : c.preview ? scEl("span", "rg-badge rg-badge-soon", "SEGERA")
+        : locked ? scEl("span", "rg-badge rg-badge-peek", "🎫")
+        : scEl("span", "rg-badge rg-badge-new", "BARU"));
+      if (c.preview) card.classList.add("rg-card-preview");
 
       const portrait = scEl("div", "char-portrait rg-portrait");
       setPortrait(portrait, c); // characters.js

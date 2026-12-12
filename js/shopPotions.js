@@ -9,7 +9,8 @@
 
    Toko RACIK RAMUAN dihapus dari menu (ramuan Tahap II/III dan ramuan
    lempar sudah bisa dibeli jadi di sini). Bagian lain Toko tidak diubah:
-   Alat Bantu, Tiket, Kunci, Toko Artefak, Toko Karakter.
+   Alat Bantu, Kunci, Toko Artefak, Toko Karakter. Bagian Tiket diisi
+   rankTickets.js (tiket melihat daftar kedudukan).
    ============================================ */
 
 const potionFilter = { form: "drink", tier: 0, kind: "all", owned: false };
@@ -112,7 +113,7 @@ renderShopHub = function (list) {
   wrap.appendChild(shEl("hr", "sh-divider"));
   shLockedSection(wrap, "🛠️ Alat Bantu", 5, "");
   wrap.appendChild(shEl("hr", "sh-divider"));
-  shLockedSection(wrap, "🎫 Tiket", 4, "Terbuka saat masuk wilayah");
+  renderTicketShop(wrap); // rankTickets.js: tiket melihat daftar kedudukan
   wrap.appendChild(shEl("hr", "sh-divider"));
   shLockedSection(wrap, "🗝️ Kunci", 4, "");
   wrap.appendChild(shEl("hr", "sh-divider"));
@@ -121,10 +122,10 @@ renderShopHub = function (list) {
   const menus = shEl("div", "sh-menus");
   [
     { view: "artifact", label: "Toko Artefak", sub: "Mantra & benda sihir", icon: "🗡️" },
-    { view: "character", label: "Toko Karakter", sub: "Rekrut karakter baru", icon: "🧑‍🎤" }
+    { view: "character", label: "Toko Karakter", sub: "Rekrut karakter baru", icon: "" }
   ].forEach(function (m) {
     const btn = shEl("button", "sh-menu-btn");
-    btn.appendChild(shEl("span", "sh-menu-icon", m.icon));
+    if (m.icon) btn.appendChild(shEl("span", "sh-menu-icon", m.icon));
     const txt = shEl("span", "sh-menu-text");
     txt.appendChild(shEl("span", "sh-menu-label", m.label));
     txt.appendChild(shEl("span", "sh-menu-sub", m.sub));

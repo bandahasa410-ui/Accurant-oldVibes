@@ -5,7 +5,7 @@
    - Strategi: ambil dari internet dulu (update langsung terlihat), kalau gagal
      pakai salinan di cache.
    - NAIKKAN CACHE_VERSION setiap rilis supaya cache lama dibersihkan. */
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const CACHE_NAME = "accurant-arena-" + CACHE_VERSION;
 
 const CORE_FILES = [
@@ -66,6 +66,7 @@ const CORE_FILES = [
   "js/dice.js",
   "js/shopPotions.js",
   "js/museum2.js",
+  "js/rankTickets.js",
   "assets/stickmen/stick-1.png",
   "assets/stickmen/stick-2.png",
   "assets/stickmen/stick-3.png",
